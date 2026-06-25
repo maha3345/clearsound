@@ -1,0 +1,724 @@
+/* ═══════════════════════════════════════════════════════════════
+   popup.css — ClearSound Extension Styles
+   Dark, cinematic aesthetic with red accent and glassy surfaces.
+   All colors come from CSS variables defined in :root so we can
+   change the whole theme from one place.
+═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS VARIABLES (Design Tokens) ──────────────────────────
+   Think of these as named paint buckets.
+   Change a value here and it updates everywhere automatically.
+─────────────────────────────────────────────────────────────── */
+:root {
+  /* Background color for the whole popup — very dark navy */
+  --bg-primary: #0f0f1a;
+
+  /* Slightly lighter surface for sections and cards */
+  --bg-surface: #1a1a2e;
+
+  /* Even lighter for nested elements / inputs */
+  --bg-elevated: #22223a;
+
+  /* The main accent / brand color — bold red */
+  --accent: #e94560;
+
+  /* A softer, dimmer version of the accent for inactive states */
+  --accent-dim: rgba(233, 69, 96, 0.25);
+
+  /* Glow version of accent for box-shadows / highlights */
+  --accent-glow: rgba(233, 69, 96, 0.4);
+
+  /* Main text color — almost white */
+  --text-primary: #f0f0f8;
+
+  /* Secondary text — dimmer, used for descriptions */
+  --text-secondary: #8888aa;
+
+  /* Tertiary text — even dimmer, used for hints */
+  --text-tertiary: #555577;
+
+  /* Thin separator lines between sections */
+  --divider: rgba(255, 255, 255, 0.07);
+
+  /* Toggle ON color (green-ish teal) */
+  --toggle-on: #00c9a7;
+
+  /* Toggle OFF color (dark grey) */
+  --toggle-off: #333355;
+
+  /* Rounded corners for cards and sections */
+  --radius: 10px;
+
+  /* Popup width — fixed so Chrome doesn't resize it weirdly */
+  --popup-width: 320px;
+}
+
+/* ─── RESET & BASE ────────────────────────────────────────────
+   Remove browser default margin/padding/box-sizing quirks.
+   box-sizing: border-box means padding is included in width.
+─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  /* Include border and padding in element's total width/height */
+  box-sizing: border-box;
+
+  /* Remove all default margins */
+  margin: 0;
+
+  /* Remove all default padding */
+  padding: 0;
+}
+
+/* ─── BODY ────────────────────────────────────────────────────
+   Body is the direct container of popup-wrapper.
+   We set width to exactly the popup width.
+─────────────────────────────────────────────────────────────── */
+body {
+  /* Fix the popup width (Chrome uses this for the extension popup) */
+  width: var(--popup-width);
+
+  /* Don't allow scrolling — the popup should fit without scrollbars */
+  overflow: hidden;
+
+  /* Apply the dark background color */
+  background-color: var(--bg-primary);
+
+  /* Primary text color */
+  color: var(--text-primary);
+
+  /* DM Sans for body text — clean and modern */
+  font-family: 'DM Sans', sans-serif;
+
+  /* Default font weight: regular */
+  font-weight: 400;
+
+  /* Make text render crisply on dark backgrounds */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── POPUP WRAPPER ───────────────────────────────────────────
+   The outermost container div. All content lives inside this.
+─────────────────────────────────────────────────────────────── */
+.popup-wrapper {
+  /* Full width of the body */
+  width: 100%;
+
+  /* Flexbox column: stack children top to bottom */
+  display: flex;
+  flex-direction: column;
+
+  /* Inner breathing room on all sides */
+  padding: 16px;
+
+  /* Subtle glow at top-left corner to add depth */
+  background: radial-gradient(
+    ellipse at 0% 0%,
+    rgba(233, 69, 96, 0.06) 0%,
+    transparent 60%
+  );
+}
+
+/* ─── HEADER ──────────────────────────────────────────────────
+   Top area with logo, app name, site name, and status dot.
+   Uses flexbox row to place items side by side.
+─────────────────────────────────────────────────────────────── */
+.header {
+  /* Flexbox: arrange children in a row */
+  display: flex;
+
+  /* Vertically center all items in the row */
+  align-items: center;
+
+  /* Space between logo area and status dot */
+  gap: 10px;
+
+  /* Bottom margin before the first divider */
+  margin-bottom: 14px;
+}
+
+/* ─── LOGO MARK ───────────────────────────────────────────────
+   The SVG speaker icon wrapped in a glowing square.
+─────────────────────────────────────────────────────────────── */
+.logo-mark {
+  /* Fixed size container for the SVG icon */
+  width: 44px;
+  height: 44px;
+
+  /* Dark elevated background for the icon box */
+  background: var(--bg-elevated);
+
+  /* Subtle red border */
+  border: 1px solid var(--accent-dim);
+
+  /* Rounded square corners */
+  border-radius: 12px;
+
+  /* Flexbox to center the SVG inside */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Red glow shadow for depth and life */
+  box-shadow: 0 0 16px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.05);
+
+  /* Prevent it from shrinking when the row is tight */
+  flex-shrink: 0;
+
+  /* Smooth animation for hover state */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* When user hovers over the logo, it pops and brightens */
+.logo-mark:hover {
+  box-shadow: 0 0 24px rgba(233, 69, 96, 0.6);
+  transform: scale(1.05);
+}
+
+/* ─── HEADER TEXT ─────────────────────────────────────────────
+   Container for "ClearSound" title and site name.
+   "flex: 1" means it takes all remaining horizontal space.
+─────────────────────────────────────────────────────────────── */
+.header-text {
+  /* Take all remaining space in the header row */
+  flex: 1;
+
+  /* Stack title and site-name vertically */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* The "ClearSound" title text */
+.app-title {
+  /* Syne display font — bold and distinctive */
+  font-family: 'Syne', sans-serif;
+
+  /* Extra bold weight */
+  font-weight: 800;
+
+  /* Large, confident size */
+  font-size: 18px;
+
+  /* Text gradient: bright white fading to light pink */
+  background: linear-gradient(90deg, #ffffff 0%, #ffb3be 100%);
+
+  /* These three lines make gradient apply to text color */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  /* Tight letter spacing for a premium feel */
+  letter-spacing: -0.3px;
+}
+
+/* The current site name shown under the app title */
+.site-name {
+  /* Small, secondary color */
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 400;
+
+  /* Truncate long site names with "..." */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── STATUS DOT ──────────────────────────────────────────────
+   A small glowing circle that shows audio engine status.
+   Green = connected. Red = not connected.
+─────────────────────────────────────────────────────────────── */
+.status-dot {
+  /* Fixed circle size */
+  width: 10px;
+  height: 10px;
+
+  /* Makes it a circle */
+  border-radius: 50%;
+
+  /* Default: grey (audio not yet connected) */
+  background-color: #444466;
+
+  /* Prevent shrinking in flex container */
+  flex-shrink: 0;
+
+  /* Smooth color transitions */
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Connected state — popup.js adds class "connected" via JS */
+.status-dot.connected {
+  /* Bright green */
+  background-color: #00e676;
+
+  /* Pulsing green glow */
+  box-shadow: 0 0 8px #00e676, 0 0 16px rgba(0, 230, 118, 0.4);
+
+  /* CSS animation: slowly breathe in and out */
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Keyframes for the pulsing glow animation */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 6px #00e676, 0 0 12px rgba(0,230,118,0.3); }
+  50%       { box-shadow: 0 0 12px #00e676, 0 0 24px rgba(0,230,118,0.6); }
+}
+
+/* ─── DIVIDER ─────────────────────────────────────────────────
+   Thin horizontal line between sections.
+─────────────────────────────────────────────────────────────── */
+.divider {
+  /* Full width of the parent */
+  width: 100%;
+
+  /* Very thin line */
+  height: 1px;
+
+  /* Semi-transparent white — blends into dark bg */
+  background: var(--divider);
+
+  /* Vertical breathing room above and below the line */
+  margin: 10px 0;
+}
+
+/* ─── CONTROL SECTION ─────────────────────────────────────────
+   Wrapper for each feature block (volume, voice, etc.)
+─────────────────────────────────────────────────────────────── */
+.control-section {
+  /* A tiny bit of vertical padding for comfort */
+  padding: 4px 0;
+}
+
+/* ─── SECTION HEADER ROW ──────────────────────────────────────
+   Row inside volume section: icon + label + live value.
+─────────────────────────────────────────────────────────────── */
+.section-header {
+  /* Flexbox row */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* Space below before the slider appears */
+  margin-bottom: 10px;
+}
+
+/* The emoji icon in section headers */
+.section-icon {
+  font-size: 16px;
+  /* Prevent tiny shifts when emoji width varies */
+  width: 20px;
+  text-align: center;
+}
+
+/* Section title text (e.g., "Volume Boost") */
+.section-label {
+  /* Slightly bold */
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-primary);
+
+  /* Take remaining space so value is pushed right */
+  flex: 1;
+}
+
+/* Live value text (e.g., "250%") */
+.section-value {
+  /* Syne font for a display/numeric look */
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+
+  /* Accent red color so it pops */
+  color: var(--accent);
+
+  /* Fixed width prevents layout shift as digits change */
+  min-width: 42px;
+  text-align: right;
+}
+
+/* ─── SLIDER (Range Input) ────────────────────────────────────
+   The horizontal drag slider for volume.
+   Browser default sliders are ugly — we override everything.
+─────────────────────────────────────────────────────────────── */
+
+/* The slider element itself */
+.slider {
+  /* Full width of the section */
+  width: 100%;
+
+  /* Remove all default browser styling */
+  -webkit-appearance: none;
+  appearance: none;
+
+  /* Height of the track (the horizontal bar) */
+  height: 5px;
+
+  /* Rounded track ends */
+  border-radius: 3px;
+
+  /* We set the background dynamically via JS to show filled portion */
+  background: var(--bg-elevated);
+
+  /* Make it "pointer" cursor when hovering */
+  cursor: pointer;
+
+  /* Space below slider before the labels */
+  margin-bottom: 8px;
+
+  /* Border for subtle depth */
+  border: 1px solid rgba(255,255,255,0.06);
+
+  /* Smooth transition for programmatic value changes */
+  transition: background 0.1s;
+}
+
+/* The draggable thumb (the circle you grab) — WebKit/Blink */
+.slider::-webkit-slider-thumb {
+  /* Remove default styling */
+  -webkit-appearance: none;
+  appearance: none;
+
+  /* Circle size */
+  width: 18px;
+  height: 18px;
+
+  /* Make it a circle */
+  border-radius: 50%;
+
+  /* Accent red fill */
+  background: var(--accent);
+
+  /* Pointer cursor on the thumb */
+  cursor: pointer;
+
+  /* Red glow to make it pop against dark track */
+  box-shadow: 0 0 8px var(--accent-glow), 0 2px 4px rgba(0,0,0,0.4);
+
+  /* Smooth scale on hover */
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  /* White border for contrast against the track */
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+/* Thumb hover: scale up slightly for tactile feedback */
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 14px rgba(233, 69, 96, 0.7), 0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Thumb active (being dragged): scale down a bit */
+.slider::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+}
+
+/* Firefox thumb equivalent */
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.15);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* Slider labels: "0%", "Normal", "500%" below the track */
+.slider-labels {
+  /* Space the three labels evenly across the slider width */
+  display: flex;
+  justify-content: space-between;
+
+  /* Small, muted text */
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+/* ─── TOGGLE ROW ──────────────────────────────────────────────
+   Used for all ON/OFF feature toggles.
+   Left side: icon + label. Right side: toggle switch.
+─────────────────────────────────────────────────────────────── */
+.toggle-row {
+  /* Row layout */
+  display: flex;
+  align-items: center;
+
+  /* Push toggle to the far right */
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Left portion of the toggle row (icon + text) */
+.toggle-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Feature label (e.g., "Voice Booster") */
+.toggle-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+
+  /* No margin between label and description */
+  margin-bottom: 2px;
+}
+
+/* Small description under the label */
+.toggle-desc {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* ─── TOGGLE SWITCH ───────────────────────────────────────────
+   A custom pill-shaped ON/OFF switch made from a checkbox.
+   The real checkbox is hidden; we show a styled visual instead.
+─────────────────────────────────────────────────────────────── */
+
+/* The outer label wrapping the checkbox + visual pill */
+.toggle-switch {
+  /* Make it inline-flex so it sizes to content */
+  display: inline-flex;
+  align-items: center;
+
+  /* Show pointer on hover */
+  cursor: pointer;
+
+  /* Prevent text selection on rapid clicks */
+  user-select: none;
+}
+
+/* Hide the actual checkbox input — we style the span instead */
+.toggle-switch input[type="checkbox"] {
+  /* Visually hide but keep accessible */
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The pill background (the "track") */
+.toggle-track {
+  /* Pill dimensions */
+  width: 42px;
+  height: 24px;
+
+  /* Fully rounded capsule shape */
+  border-radius: 12px;
+
+  /* Default: OFF color */
+  background: var(--toggle-off);
+
+  /* Position relative so thumb can be absolute inside */
+  position: relative;
+
+  /* Smooth color change on toggle */
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+
+  /* Subtle border for depth */
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* The circular thumb that slides left/right inside the track */
+.toggle-thumb {
+  /* Circle size */
+  width: 18px;
+  height: 18px;
+
+  /* Make it a circle */
+  border-radius: 50%;
+
+  /* White thumb */
+  background: #ffffff;
+
+  /* Absolute positioning inside the track */
+  position: absolute;
+
+  /* Vertical center */
+  top: 50%;
+  transform: translateY(-50%);
+
+  /* Start position: LEFT (OFF state) */
+  left: 3px;
+
+  /* Smooth slide animation */
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+
+  /* Drop shadow for a 3D button look */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* When checkbox is CHECKED (ON state): change track color */
+.toggle-switch input:checked + .toggle-track {
+  /* Green = ON */
+  background: var(--toggle-on);
+
+  /* Green glow */
+  box-shadow: 0 0 10px rgba(0, 201, 167, 0.4);
+}
+
+/* When ON: slide thumb to the RIGHT side of the track */
+.toggle-switch input:checked + .toggle-track .toggle-thumb {
+  /* 42px track - 18px thumb - 3px right padding = 21px */
+  left: 21px;
+}
+
+/* Focus ring for accessibility (keyboard navigation) */
+.toggle-switch input:focus-visible + .toggle-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ─── NIGHT TIME PICKER ───────────────────────────────────────
+   The time input shown when Night Mode is ON.
+─────────────────────────────────────────────────────────────── */
+.night-time-picker {
+  /* Top margin to separate from the toggle row above */
+  margin-top: 10px;
+
+  /* Row layout: label on left, time input on right */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* Slightly elevated background card */
+  background: var(--bg-elevated);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.06);
+
+  /* Slide in animation when shown */
+  animation: slideDown 0.2s ease;
+}
+
+/* "Reduce volume at:" label text */
+.time-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* The actual time picker input */
+.time-input {
+  /* Remove default browser styling */
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-dim);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 8px;
+  cursor: pointer;
+
+  /* Accent red glow on focus */
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  /* Remove focus outline (we use box-shadow instead) */
+  outline: none;
+}
+
+/* Time picker glow when focused */
+.time-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+/* Style the clock icon inside time input (Chrome) */
+.time-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.5) sepia(1) saturate(5) hue-rotate(300deg);
+  cursor: pointer;
+}
+
+/* Hidden utility class — toggled by popup.js */
+.hidden {
+  display: none !important;
+}
+
+/* Slide-down animation for the time picker reveal */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── MEMORY SECTION ──────────────────────────────────────────
+   Small status bar showing per-site save status.
+─────────────────────────────────────────────────────────────── */
+.memory-section {
+  /* Top and bottom padding */
+  padding: 4px 0;
+}
+
+/* The status message row */
+.memory-status {
+  /* Row layout */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  /* Small muted text */
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* The floppy disk / save emoji */
+.memory-icon {
+  font-size: 13px;
+}
+
+/* ─── SHORTCUTS FOOTER ────────────────────────────────────────
+   Bottom footer reminding users of keyboard shortcuts.
+─────────────────────────────────────────────────────────────── */
+.shortcuts-footer {
+  /* Top padding for breathing room */
+  padding-top: 4px;
+
+  /* Center align the content */
+  text-align: center;
+}
+
+/* The shortcut hint text */
+.shortcut-hint {
+  /* Very small and muted */
+  font-size: 10px;
+  color: var(--text-tertiary);
+
+  /* Prevent wrapping */
+  white-space: nowrap;
+}
+
+/* The <kbd> tag: keyboard key styling */
+kbd {
+  /* Slightly lighter background for a "keycap" look */
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-family: 'DM Sans', sans-serif;
+
+  /* Small shadow for 3D keycap effect */
+  box-shadow: 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* ─── SCROLLBAR OVERRIDE ──────────────────────────────────────
+   Make any scrollbars (if they ever appear) match our dark theme.
+─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-dim);
+  border-radius: 2px;
+}

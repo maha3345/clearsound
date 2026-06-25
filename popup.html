@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearSound</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="popup-wrapper">
+    <header class="header">
+      <div class="logo-mark">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 10H2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h4l7 5V5L6 10z" fill="#e94560"/>
+          <path d="M17 9.5a6 6 0 0 1 0 9" stroke="#e94560" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M20 6.5a11 11 0 0 1 0 15" stroke="#e94560" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="app-title">ClearSound</h1>
+        <p class="site-name" id="site-name">Detecting site...</p>
+      </div>
+      <div class="status-dot" id="status-dot" title="Audio engine status"></div>
+    </header>
+
+    <div class="divider"></div>
+
+    <section class="control-section">
+      <div class="section-header">
+        <span class="section-icon">🔊</span>
+        <span class="section-label">Volume Boost</span>
+        <span class="section-value" id="volume-value">100%</span>
+      </div>
+      <input type="range" id="volume-slider" class="slider" min="0" max="500" step="5" value="100" aria-label="Volume boost percentage" />
+      <div class="slider-labels">
+        <span>0%</span>
+        <span>Normal</span>
+        <span>500%</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="control-section">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="section-icon">🎙️</span>
+          <div>
+            <p class="toggle-label">Voice Booster</p>
+            <p class="toggle-desc">Enhances dialogue clarity</p>
+          </div>
+        </div>
+        <label class="toggle-switch" for="voice-boost-toggle" aria-label="Toggle voice booster">
+          <input type="checkbox" id="voice-boost-toggle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="control-section">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="section-icon">🎬</span>
+          <div>
+            <p class="toggle-label">Scene Auto Adjust</p>
+            <p class="toggle-desc">Balances loud & quiet scenes</p>
+          </div>
+        </div>
+        <label class="toggle-switch" for="auto-adjust-toggle" aria-label="Toggle scene auto adjust">
+          <input type="checkbox" id="auto-adjust-toggle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="control-section">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="section-icon" id="night-icon">🌙</span>
+          <div>
+            <p class="toggle-label">Night Mode</p>
+            <p class="toggle-desc">Auto-reduces volume at set time</p>
+          </div>
+        </div>
+        <label class="toggle-switch" for="night-mode-toggle" aria-label="Toggle night mode">
+          <input type="checkbox" id="night-mode-toggle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+      </div>
+      <div class="night-time-picker hidden" id="night-time-container">
+        <label for="night-time" class="time-label">Reduce volume at:</label>
+        <input type="time" id="night-time" class="time-input" value="22:00" />
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="memory-section">
+      <p class="memory-status" id="memory-status">
+        <span class="memory-icon">💾</span>
+        <span id="memory-text">Settings auto-saved for this site</span>
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <footer class="shortcuts-footer">
+      <p class="shortcut-hint">
+        <kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>
+        &nbsp; Volume in fullscreen
+      </p>
+    </footer>
+  </div>
+  <script src="popup.js" defer></script>
+</body>
+</html>
